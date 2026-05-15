@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MonsterCon 1838 — Results</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="login-overlay" class="overlay">
+    <div class="login-box">
+      <span style="font-size:2.5rem">🔐</span>
+      <h1>Admin Access</h1>
+      <p style="color:var(--text-dim);font-size:0.95rem">MonsterCon 1838 Results</p>
+      <input type="password" id="password-input" placeholder="Password" autocomplete="current-password">
+      <button id="login-btn" class="btn btn-primary">Enter</button>
+      <p class="login-error" id="login-error"></p>
+    </div>
+  </div>
+
+  <div id="results-content" class="hidden">
+    <div class="results-header">
+      <h1>Results</h1>
+      <div class="results-header-actions">
+        <button id="refresh-btn" class="btn btn-secondary">↻ Refresh</button>
+        <button id="reset-btn" class="btn btn-secondary" style="color:#ff6666;border-color:#6a2020;">⊗ Reset All Votes</button>
+        <button id="logout-btn" class="btn btn-secondary">Logout</button>
+      </div>
+    </div>
+
+    <div class="summary-bar" id="summary-bar">Loading…</div>
+
+    <section class="results-section">
+      <h2>Murderer Votes</h2>
+      <div id="murderer-chart" class="bar-chart"></div>
+    </section>
+
+    <section class="results-section">
+      <h2>Monster Hunter Votes</h2>
+      <div id="hunter-chart" class="bar-chart"></div>
+    </section>
+
+    <section class="results-section">
+      <h2>Individual Votes</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="voter">Player <span class="sort-arrow">↕</span></th>
+              <th data-sort="murderer">Murderer Vote <span class="sort-arrow">↕</span></th>
+              <th>Hunter Votes</th>
+              <th data-sort="timestamp">Time <span class="sort-arrow">↕</span></th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="results.js"></script>
+</body>
+</html>

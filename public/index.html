@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>MonsterCon 1838 — Vote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Screen 1: Select your identity -->
+  <div id="screen-select" class="screen active">
+    <div class="logo-area">
+      <span class="logo-skull">💀</span>
+      <h1>MonsterCon 1838</h1>
+      <p class="tagline">A Murder Mystery</p>
+    </div>
+    <div class="select-box">
+      <p>Select your name to cast your vote:</p>
+      <select id="actor-select">
+        <option value="">— Select your name —</option>
+      </select>
+      <button id="begin-btn" class="btn btn-primary" disabled>Begin Voting</button>
+    </div>
+  </div>
+
+  <!-- Screen 2: Vote -->
+  <div id="screen-vote" class="screen">
+    <div class="vote-header">
+      Voting as: <strong id="voter-display"></strong>
+      &nbsp;·&nbsp; playing <strong id="character-display"></strong>
+    </div>
+
+    <div id="error-banner" class="error-banner"></div>
+
+    <section class="vote-section">
+      <h2>The Murderer</h2>
+      <p class="section-instructions">Select 1 character you believe committed the murder</p>
+      <div id="murderer-grid" class="card-grid"></div>
+    </section>
+
+    <section class="vote-section">
+      <h2>The Monster Hunters</h2>
+      <p class="section-instructions">Select exactly 3 characters you believe are the monster hunters</p>
+      <div class="hunter-counter" id="hunter-counter">0 / 3 hunters selected</div>
+      <div id="hunter-grid" class="card-grid"></div>
+    </section>
+
+    <div class="submit-area">
+      <button id="submit-btn" class="btn btn-primary" disabled>Submit My Votes</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Confirmation -->
+  <div id="screen-confirm" class="screen">
+    <span class="confirm-icon">🩸</span>
+    <h1>Vote Recorded</h1>
+    <p>Your votes have been cast,<br><strong id="confirm-actor"></strong>.</p>
+    <p class="confirm-detail">May the truth be revealed at the end of the night...</p>
+  </div>
+
+  <script src="vote.js"></script>
+</body>
+</html>
